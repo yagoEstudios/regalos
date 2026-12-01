@@ -5,43 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lista de Regalos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf6f0; --card: #ffffff; --text: #2b2420; --muted: #8a7d72;
-    --accent: #c0392b; --accent-soft: #f6e3df; --border: #ece3d8;
+    --bg: #fff8e7; --text: #1f1a3d; --muted: #6b6488; --row: #ffffff;
+    --c1: #ff5d8f; --c2: #3d8bff; --c3: #18b87a; --c4: #ff9f1c; --c5: #9b5de5;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1c1816; --card: #26211e; --text: #f1e9e1; --muted: #a39587;
-            --accent: #e5735f; --accent-soft: #3a2723; --border: #3a322d; }
+    :root { --bg: #17142b; --text: #f4f1ff; --muted: #a9a3c9; --row: #221e3d; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.5 Inter, system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  header { text-align: center; margin-bottom: 40px; }
-  header .icon { font-size: 44px; }
-  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 6vw, 2.8rem); margin: 8px 0 4px; }
+         font: 17px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { margin-bottom: 32px; }
+  h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800;
+       font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; margin: 0 0 10px; }
+  h1 .w1 { color: var(--c1); } h1 .w2 { color: var(--c2); } h1 .w3 { color: var(--c4); }
   header p { color: var(--muted); margin: 0; }
-  h3 { font-family: Fraunces, Georgia, serif; font-size: 1.3rem; margin: 36px 0 12px;
-       padding-bottom: 6px; border-bottom: 2px solid var(--border); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  a.card { display: flex; align-items: center; justify-content: space-between; gap: 12px;
-           padding: 14px 16px; background: var(--card); border: 1px solid var(--border);
-           border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 500;
-           transition: transform .15s, border-color .15s, box-shadow .15s; }
-  a.card:hover { transform: translateY(-2px); border-color: var(--accent);
-                 box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-  a.card span.arrow { color: var(--accent); flex-shrink: 0; }
-  .empty { color: var(--muted); font-style: italic; }
+  h3 { display: inline-block; font-family: "Bricolage Grotesque", system-ui, sans-serif;
+       font-weight: 700; font-size: 1.05rem; margin: 32px 0 10px; padding: 4px 14px;
+       border-radius: 999px; background: var(--c); color: #fff; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { border-bottom: 2px dashed color-mix(in srgb, var(--c) 35%, transparent); }
+  ul.list a { display: flex; align-items: center; gap: 12px; padding: 12px 8px;
+              color: var(--text); text-decoration: none; font-weight: 500; border-radius: 8px;
+              transition: background .15s, padding .15s; }
+  ul.list a::before { content: ""; width: 10px; height: 10px; border-radius: 50%;
+                      background: var(--c); flex-shrink: 0; }
+  ul.list a::after { content: "→"; margin-left: auto; color: var(--c); font-weight: 700; }
+  ul.list a:hover { background: color-mix(in srgb, var(--c) 15%, transparent); padding-left: 14px; }
+  .empty { color: var(--muted); font-style: italic; margin: 4px 0; }
   #content > p { color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="icon">🎁</div>
-    <h1 id="title">Lista de Regalos</h1>
+    <h1 id="title"><span class="w1">Lista</span> <span class="w2">de</span> <span class="w3">Regalos</span> 🎁</h1>
     <p>Pincha en cualquier regalo para verlo</p>
   </header>
   <div id="content">Cargando…</div>
@@ -54,28 +55,32 @@ fetch('README.md', { cache: 'no-cache' })
     const src = document.createElement('div');
     src.innerHTML = marked.parse(md);
     const h1 = src.querySelector('h1');
-    if (h1) { document.getElementById('title').textContent = h1.textContent; h1.remove(); }
+    if (h1) h1.remove();
 
     const out = document.getElementById('content');
     out.innerHTML = '';
-    let grid = null;
+    let grid = null, n = 0;
     for (const el of [...src.children]) {
       if (/^H[2-6]$/.test(el.tagName)) {
         if (grid && !grid.children.length) grid.outerHTML = '<p class="empty">Nada por aquí todavía</p>';
-        out.append(el);
-        grid = document.createElement('div');
-        grid.className = 'grid';
-        out.append(grid);
+        const sec = document.createElement('section');
+        sec.style.setProperty('--c', `var(--c${n++ % 5 + 1})`);
+        sec.append(el);
+        grid = document.createElement('ul');
+        grid.className = 'list';
+        sec.append(grid);
+        out.append(sec);
         continue;
       }
       const links = el.querySelectorAll('a');
       if (links.length && grid) {
         links.forEach(a => {
-          a.className = 'card';
           a.target = '_blank';
           a.rel = 'noopener';
-          a.innerHTML = `<span>${a.textContent}</span><span class="arrow">↗</span>`;
-          grid.append(a);
+          a.textContent = a.textContent;
+          const li = document.createElement('li');
+          li.append(a);
+          grid.append(li);
         });
       } else if (el.textContent.trim()) {
         out.append(el);
