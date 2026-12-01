@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de Regalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6f0; --card: #ffffff; --text: #2b2420; --muted: #8a7d72;
+    --accent: #c0392b; --accent-soft: #f6e3df; --border: #ece3d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1816; --card: #26211e; --text: #f1e9e1; --muted: #a39587;
+            --accent: #e5735f; --accent-soft: #3a2723; --border: #3a322d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; margin-bottom: 40px; }
+  header .icon { font-size: 44px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 6vw, 2.8rem); margin: 8px 0 4px; }
+  header p { color: var(--muted); margin: 0; }
+  h3 { font-family: Fraunces, Georgia, serif; font-size: 1.3rem; margin: 36px 0 12px;
+       padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  a.card { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+           padding: 14px 16px; background: var(--card); border: 1px solid var(--border);
+           border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 500;
+           transition: transform .15s, border-color .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-2px); border-color: var(--accent);
+                 box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  a.card span.arrow { color: var(--accent); flex-shrink: 0; }
+  .empty { color: var(--muted); font-style: italic; }
+  #content > p { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="icon">🎁</div>
+    <h1 id="title">Lista de Regalos</h1>
+    <p>Pincha en cualquier regalo para verlo</p>
+  </header>
+  <div id="content">Cargando…</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+fetch('README.md', { cache: 'no-cache' })
+  .then(r => r.text())
+  .then(md => {
+    const src = document.createElement('div');
+    src.innerHTML = marked.parse(md);
+    const h1 = src.querySelector('h1');
+    if (h1) { document.getElementById('title').textContent = h1.textContent; h1.remove(); }
+
+    const out = document.getElementById('content');
+    out.innerHTML = '';
+    let grid = null;
+    for (const el of [...src.children]) {
+      if (/^H[2-6]$/.test(el.tagName)) {
+        if (grid && !grid.children.length) grid.outerHTML = '<p class="empty">Nada por aquí todavía</p>';
+        out.append(el);
+        grid = document.createElement('div');
+        grid.className = 'grid';
+        out.append(grid);
+        continue;
+      }
+      const links = el.querySelectorAll('a');
+      if (links.length && grid) {
+        links.forEach(a => {
+          a.className = 'card';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.innerHTML = `<span>${a.textContent}</span><span class="arrow">↗</span>`;
+          grid.append(a);
+        });
+      } else if (el.textContent.trim()) {
+        out.append(el);
+      }
+    }
+    if (grid && !grid.children.length) grid.outerHTML = '<p class="empty">Nada por aquí todavía</p>';
+  })
+  .catch(() => { document.getElementById('content').textContent = 'No se pudo cargar la lista.'; });
+</script>
+</body>
+</html>
