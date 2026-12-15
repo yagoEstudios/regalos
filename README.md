@@ -6,9 +6,9 @@
 ### Otros 
 
 
-[Camisetas Largas Grises]
+[Camisetas Largas Grises](https://matias.me/nsfw/)
 
-[Silla para mi habitacion como la vuestra]
+[Silla para mi habitacion como la vuestra](https://matias.me/nsfw/)
 
 
 [Un par de barajas que la mia está destrozada](https://www.amazon.es/Fournier-F20991-espa%C3%B1ola-surtido-aleatorios/dp/B0020K8H0I/ref=sr_1_6?crid=1Z25HRVQVH1NE&dib=eyJ2IjoiMSJ9.ZuYGU0dcru8e_2yozdHS0I_8ZDFxPazJnhy3f7voPN2NP4vR2weNsveRR855e66lmJXstHb-RNUpgYOQM5HMgmfcqAN2alNugS3V7dkg9pMP8YKJbnn0sK3rRrNepvuRx7qOQHzWSorJEkqKFY9w3cquvb9N4lTFAYrtpGtTwjSoT7-yJ5mP8ZiEbx021o_WGMJTQgLJsNcCIgsSedAY3rQSd4rYKD5jMUex8OKPJaAwLDHr63sJwDP4o244L7f4O3EMIU_H9wVZ0zDNTyq1HIqref9bGbd_KbzDQcEPSzQ.KTQmrzfe_4Ho2hoBnSzx_zRVkepPMuXl9Hngt79R4YY&dib_tag=se&keywords=baraja%2Bde%2Bcartas%2Bespa%C3%B1ola&qid=1796078509&sprefix=barja%2Bde%2Bc%2Caps%2C86&sr=8-6&th=1)
