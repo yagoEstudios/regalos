@@ -35,6 +35,11 @@
                       background: var(--c); flex-shrink: 0; }
   ul.list a::after { content: "→"; margin-left: auto; color: var(--c); font-weight: 700; }
   ul.list a:hover { background: color-mix(in srgb, var(--c) 15%, transparent); padding-left: 14px; }
+  ul.list .nolink { display: flex; align-items: center; gap: 12px; padding: 12px 8px; font-weight: 500; }
+  ul.list .nolink::before { content: ""; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%;
+                            border: 2px solid var(--c); flex-shrink: 0; }
+  ul.list .nolink::after { content: "sin link"; margin-left: auto; padding: 1px 10px; border-radius: 999px;
+                           border: 1px solid currentColor; color: var(--muted); font-size: .75rem; white-space: nowrap; }
   .empty { color: var(--muted); font-style: italic; margin: 4px 0; }
   #content > p { color: var(--muted); }
 </style>
@@ -72,18 +77,32 @@ fetch('README.md', { cache: 'no-cache' })
         out.append(sec);
         continue;
       }
-      const links = el.querySelectorAll('a');
-      if (links.length && grid) {
-        links.forEach(a => {
+      if (!grid) {
+        if (el.textContent.trim()) out.append(el);
+        continue;
+      }
+      // Cada línea es un regalo: con link, o solo texto (sin link)
+      const blocks = /^[UO]L$/.test(el.tagName) ? [...el.children] : [el];
+      for (const line of blocks.flatMap(b => b.innerHTML.split('\n'))) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = line;
+        const items = [...tmp.querySelectorAll('a')];
+        items.forEach(a => {
           a.target = '_blank';
           a.rel = 'noopener';
           a.textContent = a.textContent;
+        });
+        if (!items.length && tmp.textContent.trim()) {
+          const span = document.createElement('span');
+          span.className = 'nolink';
+          span.textContent = tmp.textContent.trim();
+          items.push(span);
+        }
+        items.forEach(item => {
           const li = document.createElement('li');
-          li.append(a);
+          li.append(item);
           grid.append(li);
         });
-      } else if (el.textContent.trim()) {
-        out.append(el);
       }
     }
     if (grid && !grid.children.length) grid.outerHTML = '<p class="empty">Nada por aquí todavía</p>';
