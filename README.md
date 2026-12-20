@@ -11,6 +11,11 @@ Camisetas Largas Grises
 Silla para mi habitacion como la vuestra
 
 
+Mini skate con lija de espuma de estos de 10# de ali express
+
+Set de pendientes
+
+
 [Un par de barajas que la mia está destrozada](https://www.amazon.es/Fournier-F20991-espa%C3%B1ola-surtido-aleatorios/dp/B0020K8H0I/ref=sr_1_6?crid=1Z25HRVQVH1NE&dib=eyJ2IjoiMSJ9.ZuYGU0dcru8e_2yozdHS0I_8ZDFxPazJnhy3f7voPN2NP4vR2weNsveRR855e66lmJXstHb-RNUpgYOQM5HMgmfcqAN2alNugS3V7dkg9pMP8YKJbnn0sK3rRrNepvuRx7qOQHzWSorJEkqKFY9w3cquvb9N4lTFAYrtpGtTwjSoT7-yJ5mP8ZiEbx021o_WGMJTQgLJsNcCIgsSedAY3rQSd4rYKD5jMUex8OKPJaAwLDHr63sJwDP4o244L7f4O3EMIU_H9wVZ0zDNTyq1HIqref9bGbd_KbzDQcEPSzQ.KTQmrzfe_4Ho2hoBnSzx_zRVkepPMuXl9Hngt79R4YY&dib_tag=se&keywords=baraja%2Bde%2Bcartas%2Bespa%C3%B1ola&qid=1796078509&sprefix=barja%2Bde%2Bc%2Caps%2C86&sr=8-6&th=1)
 
 [Pizarra para mi armario](https://www.amazon.es/Autoadhesivo-FENTIS-removible-bricolaje-escritura/dp/B07DRC5NHL/ref=sr_1_10?adgrpid=200987260455&dib=eyJ2IjoiMSJ9.EdA4vjIZ6gZoX8JNPUq9W-XhTQqlyu5Gnc_LlaQgvS_Tqbr6p-WOMUAcUBJ_EVRlS-Yj4HcKX8N9HQc9jU6oyM9TAkvDpXJFu6UXcZdfH6nXrLMOiIP6lBcnK33BYoMk16XZMbxQukKUc-QJEOU1wgLqG_8qwHVK3UoBay-_8mIFpASOtH8y-h3K9yIp4MkN_vWT7hl0v8hDsjLZW8dOGMeFCg-8UnTIgvjcvoUNrwNNPLrC8GFBX70vn-Q1W8oBUYRgIMIr_0qqFBwstBomxamJP-GrZbyDHF9WgDuwYLU.Hj5CVBdT2rgRfZrAZzA2lvTtlTcx1daDuvaGXFg8_6A&dib_tag=se&hvadid=826555105099&hvcampaign=24307101275&hvdev=c&hvexpln=0&hvlocphy=9197815&hvnetw=g&hvocijid=9965169321508916630--&hvqmt=b&hvrand=9965169321508916630&hvtargid=kwd-1688312336807&hydadcr=28650_2381857_393801&keywords=pizarra%2Bpegada%2Ba%2Bla%2Bpared&mcid=09d9f05e6ce23932919b65a263324a4c&qid=1796139879&sr=8-10&th=1)
@@ -33,4 +38,5 @@ Silla para mi habitacion como la vuestra
 
 [cascos minis moondrop II](https://amzn.eu/d/01oXyxlJ)
 
-### Electrónica 
+### Electrónica
+[cargador de movil nuevo](https://www.coolmod.com/xiaomi-67w-hypercharge-combo-type-a-blanco)
