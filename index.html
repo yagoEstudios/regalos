@@ -42,6 +42,11 @@
                            border: 1px solid currentColor; color: var(--muted); font-size: .75rem; white-space: nowrap; }
   .empty { color: var(--muted); font-style: italic; margin: 4px 0; }
   #content > p { color: var(--muted); }
+  #content > p a { display: inline-block; padding: 6px 14px; border: 2px solid var(--text); border-radius: 8px;
+                   color: var(--text); text-decoration: none; font-size: .85rem; font-weight: 500;
+                   transition: background .15s, color .15s; }
+  #content > p a::before { content: "</>"; margin-right: 8px; font-family: monospace; font-weight: 700; }
+  #content > p a:hover { background: var(--text); color: var(--bg); }
 </style>
 </head>
 <body>
