@@ -16,7 +16,7 @@ Camisetas Largas Grises
 Silla para mi habitacion como la vuestra
 
 
-Mini skate con lija de espuma de estos de 10# de ali express
+Mini skate con lija de espuma de estos de 10€ de ali express
 
 Set de pendientes
 
