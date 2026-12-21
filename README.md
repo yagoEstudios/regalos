@@ -7,6 +7,9 @@
 [Hils Next HN3 Met. Emerald Green](https://www.thomann.es/hils_next_hn3_met._emerald_green.htm)
 ### Otros 
 
+Puas 0.74 mm
+
+Libretas A5 de anillas y con hojas planas sin cuadriculas
 
 Camisetas Largas Grises
 
